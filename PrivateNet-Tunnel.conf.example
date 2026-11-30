@@ -1,0 +1,15 @@
+# PrivateNet client profile template.
+# Replace every placeholder with values from your configured WireGuard gateway.
+# Generate the client key locally with: wg genkey | tee client_private.key | wg pubkey
+# Never commit a real private key or a populated client profile.
+
+[Interface]
+Address = 10.8.0.2/32
+DNS = 1.1.1.1
+PrivateKey = <CLIENT_PRIVATE_KEY>
+
+[Peer]
+PublicKey = <SERVER_PUBLIC_KEY>
+Endpoint = <VPN_SERVER_PUBLIC_HOST_OR_IP>:51820
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25
